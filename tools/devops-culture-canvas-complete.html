@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The DevOps Culture Canvas</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background-color: #f5f5f5;
+            padding: 20px;
+        }
+
+        .canvas-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 30px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .canvas-header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            color: #2196F3;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            font-weight: 300;
+            letter-spacing: 2px;
+        }
+
+        .subtitle {
+            color: #666;
+            font-size: 1em;
+            margin-bottom: 20px;
+        }
+
+        .header-info {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 30px;
+            gap: 20px;
+        }
+
+        .header-info div {
+            flex: 1;
+        }
+
+        .header-info label {
+            display: block;
+            font-size: 0.9em;
+            color: #666;
+            margin-bottom: 5px;
+        }
+
+        .header-info input {
+            width: 100%;
+            padding: 8px 12px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+
+        .date-field {
+            max-width: 200px;
+            margin-left: auto;
+        }
+
+        .canvas-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            grid-template-rows: repeat(4, auto);
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .canvas-section {
+            background-color: #f8f9fa;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 20px;
+            min-height: 200px;
+        }
+
+        .canvas-section h2 {
+            font-size: 1.1em;
+            color: #e91e63;
+            margin-bottom: 8px;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .canvas-section .description {
+            font-size: 0.85em;
+            color: #666;
+            margin-bottom: 15px;
+            font-style: italic;
+        }
+
+        .sticky-notes {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 8px;
+        }
+
+        .sticky-note {
+            min-height: 60px;
+            padding: 8px;
+            border-radius: 4px;
+            font-size: 0.8em;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            box-shadow: 1px 1px 3px rgba(0,0,0,0.1);
+            position: relative;
+        }
+
+        .sticky-note.yellow {
+            background-color: #fff59d;
+            border: 1px solid #f9a825;
+        }
+
+        .sticky-note.green {
+            background-color: #c8e6c9;
+            border: 1px solid #66bb6a;
+        }
+
+        .sticky-note.blue {
+            background-color: #bbdefb;
+            border: 1px solid #42a5f5;
+        }
+
+        .sticky-note.pink {
+            background-color: #f8bbd0;
+            border: 1px solid #ec407a;
+        }
+
+        .sticky-note.orange {
+            background-color: #ffccbc;
+            border: 1px solid #ff7043;
+        }
+
+        .sticky-note.purple {
+            background-color: #e1bee7;
+            border: 1px solid #ab47bc;
+        }
+
+        .purpose-section {
+            grid-column: 2;
+            grid-row: 2;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #ff9800 0%, #ff5722 100%);
+            border-radius: 50%;
+            width: 150px;
+            height: 150px;
+            margin: auto;
+            box-shadow: 0 4px 15px rgba(255, 87, 34, 0.3);
+        }
+
+        .purpose-section h2 {
+            color: white;
+            font-size: 1.3em;
+            text-align: center;
+        }
+
+        .section-automation { grid-column: 1; grid-row: 1; }
+        .section-collaboration { grid-column: 2; grid-row: 1; }
+        .section-monitoring { grid-column: 3; grid-row: 1; }
+        .section-learning { grid-column: 1; grid-row: 2; }
+        .section-feedback { grid-column: 3; grid-row: 2; }
+        .section-eliminate { grid-column: 1; grid-row: 3; }
+        .section-encourage { grid-column: 2; grid-row: 3; }
+        .section-reliability { grid-column: 3; grid-row: 3; }
+        .section-tools { grid-column: 1; grid-row: 4; }
+        .section-values { grid-column: 2; grid-row: 4; }
+        .section-resilience { grid-column: 3; grid-row: 4; }
+
+        .canvas-footer {
+            text-align: center;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #e0e0e0;
+            font-size: 0.9em;
+            color: #666;
+        }
+
+        textarea {
+            width: 100%;
+            border: none;
+            resize: none;
+            font-family: inherit;
+            font-size: 0.9em;
+            color: #333;
+            line-height: 1.5;
+            padding: 5px;
+            background-color: transparent;
+            min-height: 100px;
+        }
+
+        @media print {
+            body {
+                padding: 0;
+                background: white;
+            }
+            .canvas-container {
+                box-shadow: none;
+                padding: 10px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .canvas-grid {
+                grid-template-columns: 1fr;
+                grid-template-rows: auto;
+            }
+            .sticky-notes {
+                grid-template-columns: 1fr;
+            }
+            .purpose-section {
+                grid-column: 1;
+                margin: 20px auto;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="canvas-container">
+        <div class="canvas-header">
+            <h1>THE DEVOPS CULTURE CANVAS</h1>
+            <p class="subtitle">Design a DevOps culture that accelerates delivery and improves reliability.</p>
+        </div>
+
+        <div class="header-info">
+            <div>
+                <label for="team">Platform Engineering Team</label>
+                <input type="text" id="team" placeholder="Enter team name...">
+            </div>
+            <div class="date-field">
+                <label for="date">Date</label>
+                <input type="date" id="date" value="2025-01-15">
+            </div>
+        </div>
+
+        <div class="canvas-grid">
+            <!-- AUTOMATION & CI/CD -->
+            <div class="canvas-section section-automation">
+                <h2>AUTOMATION & CI/CD</h2>
+                <p class="description">How do we ensure code can be automatically deployed? How do we maintain quality?</p>
+                <div class="sticky-notes">
+                    <div class="sticky-note yellow">Automate all build pipelines with GitHub Actions</div>
+                    <div class="sticky-note green">Implement E2E test for all deployments</div>
+                    <div class="sticky-note blue">Weekly DevOps pairing sessions</div>
+                    <div class="sticky-note orange">Shared on-call rotations</div>
+                </div>
+                <textarea placeholder="Add more ideas..."></textarea>
+            </div>
+
+            <!-- COLLABORATION -->
+            <div class="canvas-section section-collaboration">
+                <h2>COLLABORATION</h2>
+                <p class="description">How do we break down silos between Dev, Ops, and other teams?</p>
+                <div class="sticky-notes">
+                    <div class="sticky-note pink">Create per-service Slack notification channels</div>
+                    <div class="sticky-note yellow">Weekly DevOps pairing sessions</div>
+                    <div class="sticky-note green">Cross-team sprint reviews</div>
+                    <div class="sticky-note blue">Single Slack channel for incidents</div>
+                </div>
+                <textarea placeholder="Add more ideas..."></textarea>
+            </div>
+
+            <!-- MONITORING & OBSERVABILITY -->
+            <div class="canvas-section section-monitoring">
+                <h2>MONITORING & OBSERVABILITY</h2>
+                <p class="description">How do we gain visibility into our systems and applications?</p>
+                <div class="sticky-notes">
+                    <div class="sticky-note orange">Implement comprehensive APM</div>
+                    <div class="sticky-note blue">Create SLI dashboards for all services</div>
+                    <div class="sticky-note yellow">Standardize logging formats</div>
+                    <div class="sticky-note green">Real user monitoring (RUM)</div>
+                </div>
+                <textarea placeholder="Add more ideas..."></textarea>
+            </div>
+
+            <!-- CONTINUOUS LEARNING -->
+            <div class="canvas-section section-learning">
+                <h2>CONTINUOUS LEARNING</h2>
+                <p class="description">How do we foster a culture of experimentation and learning?</p>
+                <div class="sticky-notes">
+                    <div class="sticky-note green">Blameless postmortems every incident</div>
+                    <div class="sticky-note pink">20% time for experiments</div>
+                    <div class="sticky-note yellow">Monthly tech talks</div>
+                    <div class="sticky-note orange">Chaos engineering Fridays</div>
+                </div>
+                <textarea placeholder="Add more ideas..."></textarea>
+            </div>
+
+            <!-- PURPOSE -->
+            <div class="purpose-section">
+                <h2>PURPOSE</h2>
+            </div>
+
+            <!-- FEEDBACK LOOPS -->
+            <div class="canvas-section section-feedback">
+                <h2>FEEDBACK LOOPS</h2>
+                <p class="description">How do we shorten feedback cycles and iterate quickly?</p>
+                <div class="sticky-notes">
+                    <div class="sticky-note blue">Feature flags for everything</div>
+                    <div class="sticky-note yellow">Deploy deployment by default</div>
+                    <div class="sticky-note green">User feedback in Slack</div>
+                    <div class="sticky-note pink">15 min build time max!</div>
+                </div>
+                <textarea placeholder="Add more ideas..."></textarea>
+            </div>
+
+            <!-- BEHAVIORS TO ELIMINATE -->
+            <div class="canvas-section section-eliminate">
+                <h2>BEHAVIORS TO ELIMINATE</h2>
+                <p class="description">What behaviors slow us down or create friction?</p>
+                <div class="sticky-notes">
+                    <div class="sticky-note pink">Manual deployments to staging</div>
+                    <div class="sticky-note orange">"Not my problem" attitude</div>
+                    <div class="sticky-note yellow">Complex combo to prod</div>
+                    <div class="sticky-note green">Guessing knowledge hoarding</div>
+                </div>
+                <textarea placeholder="Add more behaviors to eliminate..."></textarea>
+            </div>
+
+            <!-- BEHAVIORS TO ENCOURAGE -->
+            <div class="canvas-section section-encourage">
+                <h2>BEHAVIORS TO ENCOURAGE</h2>
+                <p class="description">What behaviors accelerate delivery and improve quality?</p>
+                <div class="sticky-notes">
+                    <div class="sticky-note green">Sharing tools to ship faster</div>
+                    <div class="sticky-note blue">Get comfortable with risk</div>
+                    <div class="sticky-note yellow">Proactive up any go mistakes</div>
+                    <div class="sticky-note orange">Cross-team code reviews</div>
+                </div>
+                <textarea placeholder="Add more behaviors to encourage..."></textarea>
+            </div>
+
+            <!-- RELIABILITY & RESILIENCE -->
+            <div class="canvas-section section-reliability">
+                <h2>RELIABILITY & RESILIENCE</h2>
+                <p class="description">How do we build and maintain reliable systems?</p>
+                <div class="sticky-notes">
+                    <div class="sticky-note purple">Celebrate small wins</div>
+                    <div class="sticky-note green">SLIs & SLOs for every service</div>
+                    <div class="sticky-note pink">Game days monthly</div>
+                    <div class="sticky-note orange">Error budgets for all teams</div>
+                </div>
+                <textarea placeholder="Add more ideas..."></textarea>
+            </div>
+
+            <!-- TOOLS & PRACTICES -->
+            <div class="canvas-section section-tools">
+                <h2>TOOLS & PRACTICES</h2>
+                <p class="description">What tools and practices enable our DevOps culture?</p>
+                <div class="sticky-notes">
+                    <div class="sticky-note orange">Kubernetes + ArgoCD</div>
+                    <div class="sticky-note blue">Backstage for monitoring</div>
+                    <div class="sticky-note green">GitOps for everything</div>
+                    <div class="sticky-note yellow">Backstage developer portal</div>
+                </div>
+                <textarea placeholder="Add more tools and practices..."></textarea>
+            </div>
+
+            <!-- VALUES & PRINCIPLES -->
+            <div class="canvas-section section-values">
+                <h2>VALUES & PRINCIPLES</h2>
+                <p class="description">What core values guide our DevOps journey?</p>
+                <div class="sticky-notes">
+                    <div class="sticky-note pink">You build it, you run it</div>
+                    <div class="sticky-note green">Empathy to everyone else</div>
+                    <div class="sticky-note blue">Automate > Document</div>
+                    <div class="sticky-note yellow">Progress over perfection</div>
+                </div>
+                <textarea placeholder="Add more values and principles..."></textarea>
+            </div>
+
+            <!-- RELIABILITY & RESILIENCE (duplicate section name fixed) -->
+            <div class="canvas-section section-resilience">
+                <h2>RELIABILITY & RESILIENCE</h2>
+                <p class="description">How do we build and maintain reliable systems?</p>
+                <div class="sticky-notes">
+                    <div class="sticky-note green">SLIs & SLOs for every service</div>
+                    <div class="sticky-note pink">Game days monthly</div>
+                    <div class="sticky-note yellow">Error budgets for all teams</div>
+                    <div class="sticky-note orange">Multi-region by design</div>
+                </div>
+                <textarea placeholder="Add more reliability practices..."></textarea>
+            </div>
+        </div>
+
+        <div class="canvas-footer">
+            <p>The DevOps Culture Canvas - Created by Tyson Cung</p>
+            <p>Inspired by Culture Design Canvas by Gustavo Razzetti</p>
+            <p>Build bridges, not silos. Ship safe, ship often.</p>
+        </div>
+    </div>
+
+    <script>
+        // Set today's date by default
+        document.getElementById('date').valueAsDate = new Date();
+
+        // Save canvas data to localStorage
+        function saveCanvas() {
+            const data = {
+                team: document.getElementById('team').value,
+                date: document.getElementById('date').value,
+                notes: {}
+            };
+            
+            document.querySelectorAll('textarea').forEach((textarea, index) => {
+                data.notes[`textarea-${index}`] = textarea.value;
+            });
+            
+            localStorage.setItem('devops-culture-canvas', JSON.stringify(data));
+        }
+
+        // Load canvas data from localStorage
+        function loadCanvas() {
+            const saved = localStorage.getItem('devops-culture-canvas');
+            if (saved) {
+                const data = JSON.parse(saved);
+                document.getElementById('team').value = data.team || '';
+                document.getElementById('date').value = data.date || '';
+                
+                document.querySelectorAll('textarea').forEach((textarea, index) => {
+                    textarea.value = data.notes[`textarea-${index}`] || '';
+                });
+            }
+        }
+
+        // Auto-save on input
+        document.querySelectorAll('input, textarea').forEach(element => {
+            element.addEventListener('input', saveCanvas);
+        });
+
+        // Load on page load
+        loadCanvas();
+
+        // Print function
+        window.print = function() {
+            window.print();
+        };
+    </script>
+</body>
+</html>

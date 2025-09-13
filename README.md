@@ -21,6 +21,29 @@ The DevOps Culture Canvas is a strategic tool designed to help organizations vis
 
 Unlike technical DevOps assessments that focus on tools and processes, this canvas specifically addresses the cultural and organizational aspects that make or break DevOps transformations.
 
+## 📊 Canvas Overview
+
+The DevOps Culture Canvas consists of 11 key sections that help teams design and implement a DevOps culture:
+
+```
+┌─────────────────────────┬─────────────────────────┬─────────────────────────┐
+│   AUTOMATION & CI/CD    │     COLLABORATION       │ MONITORING & OBSERVABILITY│
+│ How do we automate?    │ How do we break silos?  │ How do we gain visibility?│
+├─────────────────────────┼─────────────────────────┼─────────────────────────┤
+│  CONTINUOUS LEARNING    │       🎯 PURPOSE        │    FEEDBACK LOOPS       │
+│ How do we learn?       │    Why we exist         │ How do we iterate?     │
+├─────────────────────────┼─────────────────────────┼─────────────────────────┤
+│ BEHAVIORS TO ELIMINATE │ BEHAVIORS TO ENCOURAGE  │ RELIABILITY & RESILIENCE│
+│ What slows us down?    │ What accelerates us?    │ How do we stay stable? │
+├─────────────────────────┼─────────────────────────┼─────────────────────────┤
+│  TOOLS & PRACTICES     │  VALUES & PRINCIPLES    │ RELIABILITY & RESILIENCE│
+│ What enables us?       │ What guides us?         │ How do we maintain?     │
+└─────────────────────────┴─────────────────────────┴─────────────────────────┘
+```
+
+### Interactive Canvas
+Access our [Complete Interactive Canvas](tools/devops-culture-canvas-complete.html) to start mapping your DevOps culture with your team.
+
 ### Why Culture Matters in DevOps
 
 Research shows that **culture is the #1 predictor of DevOps success**. Organizations with strong DevOps cultures:
@@ -36,9 +59,10 @@ Research shows that **culture is the #1 predictor of DevOps success**. Organizat
 ### 1. Download the Canvas
 Choose the format that works best for your team:
 
+- 🎨 [Complete Interactive Canvas](tools/devops-culture-canvas-complete.html) - Full featured canvas with all sections
 - 📄 [Printable Canvas Guide](resources/canvas-printable.md) - Instructions for printing
 - 🖼️ [Digital Canvas Template](templates/digital-canvas-template.md) - For remote teams
-- 📊 [Interactive HTML Version](tools/devops-culture-canvas.html) - For digital collaboration
+- 📊 [Simple HTML Version](tools/devops-culture-canvas.html) - Basic digital collaboration
 - ✏️ [Assessment Template](templates/digital-canvas-template.md) - For individual assessment
 
 ### 2. Gather Your Team
