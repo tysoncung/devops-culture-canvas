@@ -4,8 +4,8 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
-[![GitHub Stars](https://img.shields.io/github/stars/yourusername/devops-culture-canvas.svg)](https://github.com/yourusername/devops-culture-canvas/stargazers)
-[![GitHub Issues](https://img.shields.io/github/issues/yourusername/devops-culture-canvas.svg)](https://github.com/yourusername/devops-culture-canvas/issues)
+[![GitHub Stars](https://img.shields.io/github/stars/tysoncung/devops-culture-canvas.svg)](https://github.com/tysoncung/devops-culture-canvas/stargazers)
+[![GitHub Issues](https://img.shields.io/github/issues/tysoncung/devops-culture-canvas.svg)](https://github.com/tysoncung/devops-culture-canvas/issues)
 
 **A comprehensive framework for assessing, planning, and transforming your organization's DevOps culture**
 
@@ -36,10 +36,10 @@ Research shows that **culture is the #1 predictor of DevOps success**. Organizat
 ### 1. Download the Canvas
 Choose the format that works best for your team:
 
-- 📄 [PDF Version (A3 Print)](resources/DevOps-Culture-Canvas-A3-Print.pdf) - Best for workshops
-- 🖼️ [Digital Canvas (Miro/Mural)](templates/digital-canvas-template.md) - For remote teams
+- 📄 [Printable Canvas Guide](resources/canvas-printable.md) - Instructions for printing
+- 🖼️ [Digital Canvas Template](templates/digital-canvas-template.md) - For remote teams
 - 📊 [Interactive HTML Version](tools/devops-culture-canvas.html) - For digital collaboration
-- ✏️ [Worksheet Version](resources/devops-culture-canvas-worksheet.pdf) - For individual assessment
+- ✏️ [Assessment Template](templates/digital-canvas-template.md) - For individual assessment
 
 ### 2. Gather Your Team
 - **Recommended participants**: 5-12 people
@@ -257,7 +257,7 @@ devops-culture-canvas/
 ### Self-Service Resources
 - 📺 [Video Tutorials](https://youtube.com/devops-culture-canvas) (Coming Soon)
 - 📚 [Knowledge Base](docs/FAQ.md)
-- 💬 [Community Forum](https://github.com/yourusername/devops-culture-canvas/discussions)
+- 💬 [Community Forum](https://github.com/tysoncung/devops-culture-canvas/discussions)
 
 ### Professional Services
 - 🎯 Custom workshops for your organization
@@ -309,8 +309,8 @@ Special thanks to:
 
 ## 📮 Contact & Support
 
-- **GitHub Issues**: [Report bugs or request features](https://github.com/yourusername/devops-culture-canvas/issues)
-- **Discussions**: [Community forum](https://github.com/yourusername/devops-culture-canvas/discussions)
+- **GitHub Issues**: [Report bugs or request features](https://github.com/tysoncung/devops-culture-canvas/issues)
+- **Discussions**: [Community forum](https://github.com/tysoncung/devops-culture-canvas/discussions)
 - **Email**: devops-culture@example.com
 - **Twitter**: [@DevOpsCulture](https://twitter.com/DevOpsCulture)
 - **LinkedIn**: [DevOps Culture Canvas Group](https://linkedin.com/groups/devops-culture-canvas)
@@ -328,7 +328,7 @@ Special thanks to:
 
 **Start Your DevOps Cultural Transformation Today!**
 
-[Download Canvas](#downloads) • [Read Guide](docs/USER_GUIDE.md) • [Join Community](https://github.com/yourusername/devops-culture-canvas/discussions)
+[Download Canvas](#quick-start) • [Read Guide](docs/USER_GUIDE.md) • [Join Community](https://github.com/tysoncung/devops-culture-canvas/discussions)
 
 Made with ❤️ by the DevOps Community
 
